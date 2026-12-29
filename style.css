@@ -1,0 +1,60 @@
+@font-face{font-family:Shippori;src:url(fonts/shippori-extrabold.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--night:#1a1540;--dusk:#241c55;--plum:#33256a;--line:#4a3a86;--cream:#fff4d6;--soft:#cfc6ee;--coral:#f79a78;--gold:#ffd08a;--grass:#245c36;--gutter:max(5vw,20px)}
+*{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--cream);font:400 17px/1.6 Inter,system-ui,sans-serif}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+img{max-width:100%;height:auto}
+h1,h2{font-family:Shippori,Georgia,serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h3{font-size:18px;font-weight:600;line-height:1.35;margin:0 0 4px}
+p{margin:0 0 14px;text-wrap:pretty}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:var(--gutter)}
+.px{image-rendering:pixelated}
+/* the pond: the app's opening screen, as wide as the window */
+.pond{position:relative;background:#1a1540 url(img/pond.png) 50% 100%/auto 100% repeat-x;image-rendering:pixelated;height:clamp(460px,58vw,680px);overflow:hidden}
+.pond .wrap{height:100%;display:flex;flex-direction:column}
+nav{display:flex;align-items:center;gap:22px;justify-content:flex-end;padding-block:18px;font-weight:600;font-size:16px}
+nav a{color:var(--cream);text-decoration:none;padding:6px 0}
+nav a:hover,nav a[aria-current]{color:var(--gold)}
+nav .home{margin-right:auto;display:flex;align-items:center;gap:10px}
+nav .home img{width:34px;height:34px;border-radius:8px}
+.pond h1{font-size:clamp(58px,11.4vw,138px);line-height:.84;letter-spacing:-.01em;text-shadow:.035em .035em 0 #2b1854}
+.pond h1 span{display:block;margin-left:.34em}
+.pond .say{margin-top:clamp(14px,2vw,26px);font-size:clamp(18px,1.9vw,23px);font-weight:600;line-height:1.4;max-width:32em;text-shadow:0 2px 0 #3b1f5c,0 0 14px #3b1f5c}
+/* what it is */
+section{padding-block:clamp(48px,7vw,88px)}
+section h2{font-size:clamp(30px,4vw,46px);margin-bottom:12px}
+.lead{font-size:19px;max-width:36em;color:var(--soft)}
+.dev{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(30px,4vw,52px)}
+.dev.flip{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
+.dev.flip .shot{order:-1}
+.dev h3{font:800 30px/1.1 Shippori,Georgia,serif;margin-bottom:10px}
+.shot{display:block;width:100%;border-radius:22px;border:6px solid #100a20;background:#100a20}
+.shot.pad{border-radius:18px}
+ul.tick{list-style:none;margin:0;padding:0}
+ul.tick li{padding:9px 0;border-top:1px solid var(--line)}
+ul.tick li:last-child{border-bottom:1px solid var(--line)}
+/* the frogs */
+.band{background:var(--plum)}
+.frogs{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:26px 18px;margin-top:34px;text-align:center}
+.frogs img{width:96px;height:96px;display:block;margin:0 auto 8px}
+.frogs b{display:block;font-weight:600}
+.frogs span{color:var(--soft);font-size:15px}
+/* a page to read */
+.top{border-bottom:3px solid var(--coral);background:var(--dusk)}
+.read{max-width:720px;margin:0 auto;padding:clamp(36px,6vw,64px) var(--gutter) 72px}
+.read h1{font-size:clamp(40px,7vw,60px);margin-bottom:10px}
+.read h2{font:600 21px/1.35 Inter,system-ui,sans-serif;color:var(--coral);margin:34px 0 6px}
+.read .lead{margin-bottom:8px}
+.read .date{color:var(--soft);font-size:15px}
+.help{display:flex;gap:18px;align-items:center;background:var(--plum);border-radius:16px;padding:16px 20px;margin:22px 0 8px}
+.help img{width:72px;height:72px;flex:none}
+.help p{margin:0}
+footer{background:var(--grass);border-top:4px solid #63b85a;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;padding-block:26px;align-items:center}
+footer a{color:var(--cream)}
+footer .c{margin-right:auto}
+@media(max-width:760px){.dev,.dev.flip{grid-template-columns:minmax(0,1fr)}.dev.flip .shot{order:0}.shot{border-width:4px;border-radius:16px}nav{gap:18px}.pond{height:560px}}
